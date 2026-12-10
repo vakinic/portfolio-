@@ -61,7 +61,7 @@ const verticalTitle = vertical.every((f) => f.kind === 'mobile') ? 'En el celula
       {vertical.length > 0 && (
         <section class="case__sec" aria-labelledby="g-mobile">
           <h2 class="h2" id="g-mobile">{verticalTitle}</h2>
-          <ul class="case__mobile">
+          <ul class="case__mobile" tabindex="0" aria-labelledby="g-mobile">
             {vertical.map((f) => (
               <li>
                 <figure>

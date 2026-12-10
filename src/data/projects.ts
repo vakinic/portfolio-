@@ -27,6 +27,16 @@ import gvGrad from '../assets/work/goldvision/graduacion.png';
 import gvRecetados from '../assets/work/goldvision/recetados.png';
 import gvComoComprar from '../assets/work/goldvision/como-comprar.png';
 
+import prPanel from '../assets/work/presuli/panel-desktop.png';
+import prPanelM from '../assets/work/presuli/panel-mobile.png';
+import prEditor from '../assets/work/presuli/editor-precios-desktop.png';
+import prEditorM from '../assets/work/presuli/editor-precios-mobile.png';
+import prCotiz from '../assets/work/presuli/cotizador-desktop.png';
+import prCotizM from '../assets/work/presuli/cotizador-mobile.png';
+import prBandeja from '../assets/work/presuli/solicitudes-desktop.png';
+import prDetalle from '../assets/work/presuli/detalle-desktop.png';
+import prDetalleM from '../assets/work/presuli/detalle-mobile.png';
+
 import agAgenda from '../assets/work/automatizacion/agente-agenda.png';
 
 export type Status = 'online' | 'listo' | 'desarrollo' | 'prototipo';
@@ -227,6 +237,91 @@ export const projects: Project[] = [
   },
   {
     ref: '03',
+    layout: 'bleed',
+    slug: 'presuli',
+    name: 'Presuli',
+    challenge:
+      'Que un negocio que cobra según lo que pide cada cliente pueda darle un precio al instante, sin responder cada consulta a mano por WhatsApp ni depender de un programador.',
+    kind: 'Aplicación SaaS',
+    platform: 'Next.js + Supabase',
+    year: '2026',
+    status: 'desarrollo',
+    statusLabel: 'En desarrollo',
+    statusNote: 'Producto propio en desarrollo: el sitio y los ejemplos funcionan en presuli.netlify.app; el registro de negocios todavía no está abierto',
+    summary:
+      'Plataforma de cotizadores online autogestionables, diseñada para que los negocios configuren sus precios, publiquen cotizadores personalizados y centralicen las solicitudes comerciales en un mismo lugar.',
+    goal:
+      'Que un comerciante sin conocimientos técnicos arme su cotizador solo, como si explicara cómo cobra, y que su cliente vea un precio claro desde el celular y siga por WhatsApp con el pedido ya resuelto.',
+    role: [
+      'Concepto del producto y análisis de la necesidad comercial: negocios que hoy responden consultas de precio a mano',
+      'Definición de funcionalidades, flujos y reglas: modalidades de precio, planes y límites',
+      'Diseño de la experiencia: editor en lenguaje simple, cotizador pensado para el celular y panel del negocio',
+      'Desarrollo e implementación asistidos por IA con Claude Code, por etapas revisadas antes de avanzar',
+      'Pruebas y validación funcional en escritorio, Android e iPhone',
+    ],
+    solution:
+      'El negocio escribe cada precio como una frase («Cobrar $4.800 por m² de pared si…»), lo prueba con respuestas de ejemplo y lo publica en un enlace con su logo y su color. El cliente responde desde el celular sin registrarse y ve un precio calculado, un precio orientativo o un pedido de presupuesto, según qué tan seguro sea el precio. Cada solicitud entra a una bandeja con las respuestas y el detalle del importe, y se responde por WhatsApp. El cálculo corre en el servidor y cada publicación es una versión fija: si después cambian los precios, lo que el cliente ya vio no cambia.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Playwright', 'Netlify', 'Claude Code'],
+    link: { href: 'https://presuli.netlify.app/', label: 'presuli.netlify.app' },
+    plate: {
+      src: prPanel,
+      alt: 'Panel de Presuli en desktop con un negocio ficticio de cortinas: aviso de tres solicitudes nuevas, primeros pasos completos y uso del plan Gratis.',
+      callouts: [
+        {
+          title: 'Panel del negocio',
+          detail: 'Cotizadores, solicitudes y cuenta en un mismo lugar. En el celular la navegación pasa a una barra inferior al alcance del pulgar.',
+          impl: 'panel · navegación lateral y barra inferior en mobile',
+          region: { x: 0.6, y: 8.9, w: 14.6, h: 20.8 },
+          pin: { x: 9, y: 2.2 },
+        },
+        {
+          title: 'Solicitudes nuevas a la vista',
+          detail: 'El inicio avisa cuántos pedidos esperan respuesta y lleva directo a la bandeja, donde cada solicitud se ordena por estado y se responde por WhatsApp.',
+          impl: 'inicio del panel · bandeja de solicitudes',
+          region: { x: 22.9, y: 12.8, w: 70, h: 10.9 },
+          pin: { x: 60, y: 13.3 },
+        },
+        {
+          title: 'Primeros pasos guiados',
+          detail: 'Cuenta, negocio, WhatsApp, primer cotizador y publicación: el comerciante ve qué le falta sin pedir ayuda. La autogestión reemplaza al soporte.',
+          impl: 'onboarding en el inicio del panel',
+          region: { x: 22.9, y: 26.3, w: 45, h: 54.3 },
+          pin: { x: 55, y: 27 },
+        },
+        {
+          title: 'Plan y uso del mes',
+          detail: 'Cotizadores activos y solicitudes del mes contra el límite del plan. Superar el cupo no hace perder consultas: siguen llegando al panel.',
+          impl: 'planes Gratis y Pro · el cobro todavía no está activo',
+          region: { x: 69.4, y: 26.3, w: 23.5, h: 29.5 },
+          pin: { x: 86, y: 27 },
+        },
+      ],
+    },
+    figures: [
+      { src: prCotizM, alt: 'Cotizador público de un negocio ficticio de cortinas en el celular: medidas de la ventana, tela elegida y barra inferior con el precio y el botón Continuar.', caption: 'Cotizador público: el precio se actualiza mientras el cliente responde', kind: 'mobile' },
+      { src: prEditorM, alt: 'Editor de Presuli en el celular, pestaña Precios, con las tres modalidades de precio y una regla escrita como frase.', caption: 'El editor también se usa desde el celular', kind: 'mobile' },
+      { src: prPanelM, alt: 'Inicio del panel de Presuli en el celular con el aviso de solicitudes nuevas y la barra de navegación inferior.', caption: 'Panel mobile con barra inferior', kind: 'mobile' },
+      { src: prDetalleM, alt: 'Detalle de una solicitud en el celular con el presupuesto calculado y su desglose.', caption: 'Detalle de una solicitud en el celular', kind: 'mobile' },
+      { src: prEditor, alt: 'Editor de Presuli en desktop, pestaña Precios: modalidad Precio calculado, reglas escritas como frases con un ejemplo calculado y, a la derecha, la vista previa de lo que ve el cliente.', caption: 'Editor: cada precio es una frase, con un ejemplo calculado y la vista previa al lado', kind: 'desktop' },
+      { src: prCotiz, alt: 'Cotizador público en desktop: dos ventanas con medidas y tela y, a la derecha, un presupuesto de $111.500 con el detalle por ventana, colocación, descuento y redondeo.', caption: 'Cotizador público: precio al instante y detalle de cómo se arma', kind: 'desktop' },
+      { src: prBandeja, alt: 'Bandeja de solicitudes con tres pedidos nuevos, cada uno con nombre, código, cotizador e importe calculado.', caption: 'Bandeja de solicitudes por estado: nuevas, en gestión, cerradas y descartadas', kind: 'desktop' },
+      { src: prDetalle, alt: 'Detalle de una solicitud en desktop: presupuesto calculado con su desglose, datos de contacto, botón Responder por WhatsApp y selector de estado.', caption: 'Detalle: el importe queda fijo según la versión publicada y se responde por WhatsApp', kind: 'desktop' },
+    ],
+    facts: [
+      { label: 'Producto', value: 'Propio, desde el concepto hasta la implementación' },
+      { label: 'Modalidades de precio', value: 'Precio calculado, precio orientativo o pedido de presupuesto' },
+      { label: 'Preguntas', value: '14 tipos de respuesta: medidas, cantidades, opciones, fechas, datos de contacto y más' },
+      { label: 'Pruebas', value: 'Recorridos automatizados en escritorio, Android e iPhone, con revisión de accesibilidad' },
+      { label: 'Desarrollo', value: 'Asistido por IA con Claude Code, en etapas revisadas antes de avanzar' },
+    ],
+    notes: [
+      'Todavía no tiene clientes ni facturación: el registro de negocios se abre más adelante.',
+      'Los negocios, precios y solicitudes de las capturas son ficticios, cargados en un entorno de prueba para mostrar el producto.',
+      'Pendiente antes del lanzamiento: dominio propio, envío de emails, activación de cobros y revisión legal y fiscal de las condiciones.',
+    ],
+  },
+  {
+    ref: '04',
     layout: 'pair',
     companion: { src: mdHomeM, alt: 'Hero de Médicos Digitales en mobile.', caption: 'La misma portada en el celular', kind: 'mobile' },
     slug: 'medicos-digitales',
@@ -308,7 +403,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: '04',
+    ref: '05',
     layout: 'ink',
     slug: 'agente-de-agenda',
     name: 'Agente de agenda',

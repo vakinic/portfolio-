@@ -1,7 +1,8 @@
 ---
 import { projects } from '../data/projects';
 const nameOf = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
-type Ref = { n: string; slug: string } | { label: string; href: string };
+const refOf = (slug: string) => projects.find((p) => p.slug === slug)?.ref ?? '';
+type Ref = { slug: string } | { label: string; href: string };
 interface Line { name: string; tag?: string; text: string; items: string[]; tools: string[]; note?: string; refs: Ref[] }
 
 const lines: Line[] = [
@@ -30,7 +31,7 @@ const lines: Line[] = [
       'Integraciones y funciones comerciales',
     ],
     tools: ['Shopify', 'Tiendanube'],
-    refs: [{ n: '01', slug: 'sawdust' }, { n: '02', slug: 'gold-vision' }],
+    refs: [{ slug: 'sawdust' }, { slug: 'gold-vision' }],
   },
   {
     name: 'Desarrollo web y soluciones digitales',
@@ -41,8 +42,8 @@ const lines: Line[] = [
       'Automatizaciones e integraciones',
       'Soluciones a medida',
     ],
-    tools: ['Next.js', 'Astro', 'Sanity', 'n8n'],
-    refs: [{ n: '03', slug: 'medicos-digitales' }, { n: '04', slug: 'agente-de-agenda' }],
+    tools: ['Next.js', 'Astro', 'Sanity', 'Supabase', 'n8n'],
+    refs: [{ slug: 'presuli' }, { slug: 'medicos-digitales' }, { slug: 'agente-de-agenda' }],
   },
 ];
 ---
@@ -75,7 +76,7 @@ const lines: Line[] = [
                   'href' in r ? (
                     <li><a href={r.href}>{r.label}</a></li>
                   ) : (
-                    <li><a href={`#${r.slug}`}><span class="svc__tab" aria-hidden="true">{r.n}</span>{nameOf(r.slug)}</a></li>
+                    <li><a href={`#${r.slug}`}><span class="svc__tab" aria-hidden="true">{refOf(r.slug)}</span>{nameOf(r.slug)}</a></li>
                   )
                 ))}
               </ul>

@@ -246,7 +246,7 @@ export const projects: Project[] = [
     platform: 'Next.js + Supabase',
     year: '2026',
     status: 'desarrollo',
-    statusLabel: 'En desarrollo',
+    statusLabel: 'Demo online',
     statusNote: 'Producto propio en desarrollo: el sitio y los ejemplos funcionan en presuli.netlify.app; el registro de negocios todavía no está abierto',
     summary:
       'Plataforma de cotizadores online autogestionables, diseñada para que los negocios configuren sus precios, publiquen cotizadores personalizados y centralicen las solicitudes comerciales en un mismo lugar.',
